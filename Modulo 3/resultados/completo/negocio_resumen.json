@@ -1,0 +1,18 @@
+{
+  "modo": "completo",
+  "k": 10,
+  "modelo_guardado_reproduce_metricas": true,
+  "p1_alguna_estrategia_supera_al_azar": false,
+  "interacciones_entrenamiento_10pct_destinos_mas_visitados": 0.32190266251564026,
+  "tope_de_exposicion": 16,
+  "p3": {
+    "destino_id": 72,
+    "razon_costo_margen_supuesta": 0.013333333333333334,
+    "precision_maxima_plausible_dos_torres": 0.0022797355970618784,
+    "dos_torres_nunca_recomienda_el_destino_sin_historial": true,
+    "supuestos": {
+      "costo_por_contacto_cop": 2000,
+      "margen_por_reserva_cop": 150000
+    }
+  }
+}
