@@ -30,11 +30,9 @@ from modulo1_demanda.construir_series import RUTA_RESUMEN_CONSTRUCCION
 from utilidades_comunes.configuracion import cargar_configuracion_yaml
 from utilidades_comunes.rutas_proyecto import DIRECTORIO_CONFIGURACIONES, DIRECTORIO_MODELOS_ENTRENADOS
 
-ENLACES = {  # completar con los enlaces definitivos del equipo
-    "Reporte técnico (blog)": "#",
-    "Video promocional": "#",
-    "Videos de contribución individual": "#",
-    "Repositorio Git": "#",
+ENLACES = {
+    "Reporte técnico (blog)": "https://jucifuenteso.github.io/RedesNeur3/",
+    "Repositorio Git": "https://github.com/jucifuenteso/RedesNeur3",
 }
 NOMBRES_MODELOS_DEMANDA = {"red_secuencial_recurrente": "Red recurrente (LSTM/GRU)", "red_perceptron_multicapa": "Perceptrón multicapa",
                            "regresion_poisson_rezagos_calendario": "Regresión de Poisson (referencia)"}

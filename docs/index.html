@@ -12,7 +12,8 @@
   header.portada { background:#0d2a4a; color:#fff; padding:56px 20px 44px; }
   header.portada .interno { max-width:880px; margin:0 auto; }
   header.portada h1 { font-size:2rem; line-height:1.25; margin:0 0 14px; font-weight:650; }
-  header.portada p { margin:4px 0; color:#d5e3f3; }
+  header.portada p { margin:10px 0; color:#d5e3f3; }
+  header.portada a { color:#ffffff; }
   nav.indice { max-width:880px; margin:24px auto 0; padding:0 20px; }
   nav.indice details { background:var(--caja); border:1px solid var(--linea); border-radius:8px; padding:10px 16px; }
   nav.indice summary { cursor:pointer; font-weight:600; }
@@ -54,9 +55,13 @@
 <header class="portada">
   <div class="interno">
     <h1>Sistema inteligente para una empresa de transporte intermunicipal: pronóstico de demanda, conducción distractiva y recomendación de destinos</h1>
-    <p>Trabajo 3 · Redes neuronales y algoritmos bioinspirados · Universidad Nacional de Colombia · 2026-02</p>
-    <p>Autores: [nombres completos de los integrantes del grupo]</p>
-    <p>Diciembre de 2026</p>
+    <p class="autores"><strong>Presentado por:</strong><br>
+      Santiago Jiménez Henao · <a href="mailto:sjimenezhe@unal.edu.co">sjimenezhe@unal.edu.co</a><br>
+      Catalina Arango Sierra · <a href="mailto:carangosi@unal.edu.co">carangosi@unal.edu.co</a><br>
+      Sara Castaño Montoya · <a href="mailto:scastanomo@unal.edu.co">scastanomo@unal.edu.co</a><br>
+      Juan Diego Cifuentes · <a href="mailto:jucifuenteso@unal.edu.co">jucifuenteso@unal.edu.co</a></p>
+    <p><strong>Profesor:</strong> Juan David Ospina Arango · <strong>Monitor:</strong> Andrés Mauricio Zapata Rincón</p>
+    <p>Universidad Nacional de Colombia · Facultad de Minas<br>Redes Neuronales y Algoritmos Bioinspirados · 2026-02 · Trabajo 3 · Diciembre de 2026</p>
   </div>
 </header>
 
@@ -99,11 +104,9 @@
 <h2>1. Introducción y enlaces</h2>
 <p>Una empresa de transporte intermunicipal de pasajeros necesita (1) decidir cuántos vehículos y conductores programar en los próximos 30 días, (2) detectar conductores distraídos a partir de imágenes de cabina y (3) recomendar destinos turísticos a sus clientes. Cada necesidad es un módulo con su propio conjunto de datos, sus preguntas de negocio y sus limitaciones. El código, los datos procesados, los modelos entrenados y los resultados están en un único repositorio.</p>
 <ul>
-  <li>Repositorio: <a href="https://github.com/jusifuenteso/RedesNeur3">github.com/jusifuenteso/RedesNeur3</a></li>
-  <li>Aplicación web: <em>[enlace de Streamlit por completar]</em></li>
-  <li>Video promocional y videos de contribución individual: <em>[enlaces por completar]</em></li>
+  <li>Repositorio: <a href="https://github.com/jucifuenteso/RedesNeur3">github.com/jucifuenteso/RedesNeur3</a></li>
+  <li>Aplicación web: <a href="https://redesneur3-a447ualqlb7horkaxb7kuv.streamlit.app/">redesneur3-a447ualqlb7horkaxb7kuv.streamlit.app</a></li>
 </ul>
-<div class="pendiente"><p>Completar los nombres de los autores en la portada y los enlaces de la aplicación y de los videos.</p></div>
 </section>
 
 <section id="metodologia">
@@ -505,13 +508,13 @@
   <li>La red de dos torres sí es útil como infraestructura: acepta usuarios nuevos solo con preferencias, reparte mejor las recomendaciones que los modelos basados en conteos y se integra en la aplicación web.</li>
 </ul>
 
-<div class="pendiente"><p>Documentar en el reporte (o en las notas técnicas) la lectura de los metadatos de Kaggle: licencia, fecha de publicación y descripción oficial del conjunto. Los autores deben leer esa documentación y completar la referencia de Mehra (s. f.), ya que no pudimos verificar su URL ni su fecha de forma automática.</p></div>
+<div class="pendiente"><p>Confirmar en la página de Kaggle la licencia y la fecha de publicación del conjunto (la versión pública que pudimos consultar no las muestra) y, si aparecen, añadirlas aquí y en la referencia.</p></div>
 </section>
 
 <!-- =============================================================== APP -->
 <section id="aplicacion">
 <h2>6. Aplicación web</h2>
-<p>La aplicación (Streamlit) integra los tres módulos y usa solo los modelos guardados en el repositorio; no reentrena nada. Se levanta con un solo comando desde la raíz del repositorio:</p>
+<p>La aplicación (Streamlit), disponible en <a href="https://redesneur3-a447ualqlb7horkaxb7kuv.streamlit.app/">redesneur3-a447ualqlb7horkaxb7kuv.streamlit.app</a>, integra los tres módulos y usa solo los modelos guardados en el repositorio; no reentrena nada. Se levanta con un solo comando desde la raíz del repositorio:</p>
 <pre><code>streamlit run aplicacion_web/aplicacion.py</code></pre>
 <ul>
   <li><strong>Demanda y operación:</strong> elegir corredor, modelo y cuantil de planeación, y ajustar ocupación objetivo, horas de operación, reserva de flota y ausentismo. Muestra el pronóstico a 30 días con bandas y la flota y los conductores resultantes.</li>
@@ -519,7 +522,7 @@
   <li><strong>Recomendación de destinos:</strong> para un cliente registrado, su historial y su top-K sin repetir destinos ya visitados; para un cliente nuevo, un top-K a partir de sus preferencias declaradas.</li>
 </ul>
 <p>La pestaña de recomendación muestra una advertencia visible: con este conjunto de datos el modelo no supera al azar de forma distinguible. Una consecuencia que se nota al usarla es que, en un cliente nuevo, la red casi no respeta las preferencias declaradas (por ejemplo, a un cliente que prefiere playa le sugiere destinos de otros tipos), coherente con las hipótesis H1 y H2 sin confirmar.</p>
-<div class="pendiente"><p>Añadir una captura de cada pestaña y el enlace público de la aplicación.</p></div>
+<div class="pendiente"><p>Opcional: añadir una captura de cada pestaña.</p></div>
 </section>
 
 <!-- =============================================================== ÉTICA -->
@@ -634,7 +637,7 @@ streamlit run aplicacion_web/aplicacion.py</code></pre>
 <!-- =============================================================== REFERENCIAS -->
 <section id="referencias">
 <h2>Referencias</h2>
-<div class="pendiente"><p>Verificar cada referencia antes de entregar (en particular Mehra, s. f., y las normas colombianas) y completar la fecha de consulta de las fuentes en línea.</p></div>
+<div class="pendiente"><p>Verificar cada referencia antes de entregar (en particular las normas colombianas) y completar la fecha de consulta de las fuentes en línea.</p></div>
 <ol class="referencias">
 <li>Afridi, A. S., Kafy, A., Moon, M. N. N., y Shakil, M. S. (2025). A multi-class driver behavior dataset for real-time detection and road safety enhancement. <em>Data in Brief, 60</em>, Artículo 111529. <a href="https://doi.org/10.1016/j.dib.2025.111529">https://doi.org/10.1016/j.dib.2025.111529</a></li>
 <li>Afridi, A. S., Kafy, A., Moon, N. N., y Shakil, M. S. (2024). <em>Multi-Class Driver Behavior Image Dataset</em> (Versión 1) [Conjunto de datos]. Mendeley Data. <a href="https://doi.org/10.17632/mzb4b6dff3.1">https://doi.org/10.17632/mzb4b6dff3.1</a></li>
@@ -654,7 +657,7 @@ streamlit run aplicacion_web/aplicacion.py</code></pre>
 <li>Koenker, R., y Bassett, G. (1978). Regression quantiles. <em>Econometrica, 46</em>(1), 33-50. <a href="https://doi.org/10.2307/1913643">https://doi.org/10.2307/1913643</a></li>
 <li>Koren, Y., Bell, R., y Volinsky, C. (2009). Matrix factorization techniques for recommender systems. <em>Computer, 42</em>(8), 30-37. <a href="https://doi.org/10.1109/MC.2009.263">https://doi.org/10.1109/MC.2009.263</a></li>
 <li>Loshchilov, I., y Hutter, F. (2019). Decoupled weight decay regularization. <em>International Conference on Learning Representations (ICLR 2019)</em>. <a href="https://openreview.net/forum?id=Bkg6RiCqY7">https://openreview.net/forum?id=Bkg6RiCqY7</a></li>
-<li>Mehra, A. (s. f.). <em>Travel Recommendation Dataset</em> [Conjunto de datos]. Kaggle. [URL de la página del conjunto por completar].</li>
+<li>Mehra, A. [amanmehra23]. (s. f.). <em>Travel Recommendation Dataset</em> [Conjunto de datos]. Kaggle. Recuperado el 11 de diciembre de 2026, de <a href="https://www.kaggle.com/datasets/amanmehra23/travel-recommendation-dataset">https://www.kaggle.com/datasets/amanmehra23/travel-recommendation-dataset</a></li>
 <li>Ministerio de Educación Nacional. (2015). <em>Decreto 1075 de 2015, por medio del cual se expide el Decreto Único Reglamentario del Sector Educación</em>.</li>
 <li>Ministerio de Transporte. (2013). <em>Resolución 315 de 2013</em>. Diario Oficial 48.697.</li>
 <li>Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. <em>Advances in Neural Information Processing Systems, 32</em>, 8024-8035.</li>
