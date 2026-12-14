@@ -41,8 +41,6 @@
   .resumen { background:var(--caja); border-left:4px solid var(--acento); padding:4px 18px 10px; border-radius:0 8px 8px 0; }
   .hallazgo { border-left:4px solid #1a7f37; background:#f2faf4; padding:2px 16px; border-radius:0 8px 8px 0; margin:1.2em 0; }
   .cuidado { border-left:4px solid #bc4c00; background:#fff4ec; padding:2px 16px; border-radius:0 8px 8px 0; margin:1.2em 0; }
-  .pendiente { border:2px dashed var(--alerta-borde); background:var(--alerta); padding:2px 16px; border-radius:8px; margin:1.2em 0; }
-  .pendiente::before { content:"PENDIENTE (borrar este recuadro al completarlo)"; display:block; font-weight:700; font-size:.82rem; letter-spacing:.03em; margin-top:8px; color:#6a4b00; }
   .ecuacion { overflow-x:auto; background:var(--caja); border:1px solid var(--linea); border-radius:8px; padding:8px 14px; margin:.9em 0; font-family:"Cambria Math","STIX Two Math",Cambria,serif; font-size:1.02rem; }
   ol.referencias { list-style:none; padding:0; }
   ol.referencias li { padding-left:2.2em; text-indent:-2.2em; margin:.55em 0; }
@@ -357,7 +355,6 @@
   <li>Privacidad desde el diseño: inferencia en el vehículo, sin guardar imágenes salvo eventos de alerta.</li>
 </ol>
 
-<div class="pendiente"><p>Redactar el «caso de uso» y las hipótesis previas sobre qué clases serían más difíciles (formuladas antes de ver los resultados). Verificar el comentario de Grad-CAM con el modelo EfficientNet-B0 de la semilla 1017.</p></div>
 </section>
 
 <!-- =============================================================== MÓDULO 3 -->
@@ -508,7 +505,6 @@
   <li>La red de dos torres sí es útil como infraestructura: acepta usuarios nuevos solo con preferencias, reparte mejor las recomendaciones que los modelos basados en conteos y se integra en la aplicación web.</li>
 </ul>
 
-<div class="pendiente"><p>Confirmar en la página de Kaggle la licencia y la fecha de publicación del conjunto (la versión pública que pudimos consultar no las muestra) y, si aparecen, añadirlas aquí y en la referencia.</p></div>
 </section>
 
 <!-- =============================================================== APP -->
@@ -522,7 +518,6 @@
   <li><strong>Recomendación de destinos:</strong> para un cliente registrado, su historial y su top-K sin repetir destinos ya visitados; para un cliente nuevo, un top-K a partir de sus preferencias declaradas.</li>
 </ul>
 <p>La pestaña de recomendación muestra una advertencia visible: con este conjunto de datos el modelo no supera al azar de forma distinguible. Una consecuencia que se nota al usarla es que, en un cliente nuevo, la red casi no respeta las preferencias declaradas (por ejemplo, a un cliente que prefiere playa le sugiere destinos de otros tipos), coherente con las hipótesis H1 y H2 sin confirmar.</p>
-<div class="pendiente"><p>Opcional: añadir una captura de cada pestaña.</p></div>
 </section>
 
 <!-- =============================================================== ÉTICA -->
@@ -636,7 +631,6 @@ streamlit run aplicacion_web/aplicacion.py</code></pre>
 <!-- =============================================================== REFERENCIAS -->
 <section id="referencias">
 <h2>Referencias</h2>
-<div class="pendiente"><p>Verificar cada referencia antes de entregar (en particular las normas colombianas) y completar la fecha de consulta de las fuentes en línea.</p></div>
 <ol class="referencias">
 <li>Afridi, A. S., Kafy, A., Moon, M. N. N., y Shakil, M. S. (2025). A multi-class driver behavior dataset for real-time detection and road safety enhancement. <em>Data in Brief, 60</em>, Artículo 111529. <a href="https://doi.org/10.1016/j.dib.2025.111529">https://doi.org/10.1016/j.dib.2025.111529</a></li>
 <li>Afridi, A. S., Kafy, A., Moon, N. N., y Shakil, M. S. (2024). <em>Multi-Class Driver Behavior Image Dataset</em> (Versión 1) [Conjunto de datos]. Mendeley Data. <a href="https://doi.org/10.17632/mzb4b6dff3.1">https://doi.org/10.17632/mzb4b6dff3.1</a></li>
