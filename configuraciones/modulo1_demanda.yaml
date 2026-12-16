@@ -107,7 +107,7 @@ operacion:
   # SUPUESTO de la empresa: el 10 % NO lo fija ninguna norma. La Res. MinTransporte 315/2013 solo establece que el
   # mantenimiento es preventivo y correctivo (art. 3) y un protocolo de alistamiento (art. 4); no define cuántos
   # vehículos de reserva debe tener una empresa. Se usa como holgura de planeación.
-  fraccion_flota_de_reserva: 0.10
+  fraccion_flota_de_reserva: 0
   conductores:
     # Código Sustantivo del Trabajo, art. 161, modificado por la Ley 2101 de 2021: 42 h semanales desde jul-2026.
     jornada_maxima_semanal_horas: 42
