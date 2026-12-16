@@ -38,6 +38,7 @@
   code { background:var(--caja); padding:.1em .35em; border-radius:4px; font-size:.9em; }
   pre { background:var(--caja); border:1px solid var(--linea); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.88rem; line-height:1.45; }
   pre code { background:none; padding:0; }
+  blockquote { margin:.6em 0; padding:6px 14px; border-left:3px solid var(--linea); background:#fff; font-style:italic; }
   .resumen { background:var(--caja); border-left:4px solid var(--acento); padding:4px 18px 10px; border-radius:0 8px 8px 0; }
   .hallazgo { border-left:4px solid #1a7f37; background:#f2faf4; padding:2px 16px; border-radius:0 8px 8px 0; margin:1.2em 0; }
   .cuidado { border-left:4px solid #bc4c00; background:#fff4ec; padding:2px 16px; border-radius:0 8px 8px 0; margin:1.2em 0; }
@@ -578,12 +579,32 @@
 <p>La IA sostuvo que la Resolución 315 de 2013 respaldaba una reserva de flota del 10 %. <strong>Evidencia:</strong> al leer los artículos 3 y 4, el 3 trata del mantenimiento preventivo y correctivo y el 4 de un protocolo de alistamiento; ninguno fija un porcentaje de vehículos de reserva (no se revisó el resto de la resolución). <strong>Corrección:</strong> el 10 % se documentó como supuesto de planeación de los autores, en el reporte y en el archivo de configuración. <strong>Lección:</strong> toda cita normativa se verifica en el texto de la norma.</p>
 </div>
 <div class="hallazgo">
-<h4>Hallazgo 8. Hipótesis «confirmadas» por no corregir comparaciones múltiples (módulo 3)</h4>
-<p>La primera versión del análisis descriptivo del módulo 3 marcaba una hipótesis como confirmada si su valor p sin corregir era menor que 0,05. <strong>Evidencia:</strong> H2 tiene p = 0,033 sin corregir, pero con siete contrastes simultáneos el valor ajustado por Bonferroni es 0,228. <strong>Corrección:</strong> se añadió el valor p ajustado y «se confirma» se evalúa con él. <strong>Lección:</strong> con varias hipótesis sobre los mismos datos, corregir antes de declarar un hallazgo.</p>
+<h4>Hallazgo 8. Hipótesis «confirmadas» sin corregir por comparaciones múltiples (módulo 3)</h4>
+<p><strong>Quién cometió el error:</strong> la IA (Claude, de Anthropic), al escribir el código del análisis descriptivo del módulo 3.</p>
+<p><strong>Prompt:</strong> después de aprobar el plan de archivos que propuso la IA, le escribimos:</p>
+<blockquote>«Si, despues de cada etapa completada, revisa para ver si son coherentes los resultados»</blockquote>
+<p><strong>Respuesta de la IA (fragmento literal del código que generó en <code>analisis_descriptivo.py</code>):</strong></p>
+<pre><code>def registrar(codigo, descripcion, estadistico, valor, inferior, superior, p_valor, se_espera_efecto=True):
+    contrastes.append({..., "p_valor": p_valor,
+                       "se_confirma": "Sí" if (p_valor &lt; alfa) == se_espera_efecto else "No"})
+...
+registrar("D1", ..., float(d1.pvalue), se_espera_efecto=False)</code></pre>
+<p><strong>Por qué es un error:</strong> la IA contrastó siete hipótesis sobre los mismos datos y declaró cada una «confirmada» con su valor p sin corregir (α = 0,05). Con siete contrastes simultáneos, la probabilidad de al menos un falso positivo ronda el 30 %. Además, en D1 invirtió la regla (<code>se_espera_efecto=False</code>): la hipótesis «las calificaciones no son uniformes» quedaba «confirmada» precisamente cuando la prueba <em>no</em> encontraba diferencia con la uniforme.</p>
+<p><strong>Evidencia:</strong> al correr el script, H2 salía confirmada con p = 0,033, mientras todas las demás pruebas mostraban datos sin señal. Con la corrección de Bonferroni (7 contrastes), el valor p ajustado es 0,228 y H2 no se confirma.</p>
+<p><strong>Corrección:</strong> se añadió la columna <code>p_valor_ajustado_bonferroni</code>, «se confirma» se evalúa con ella y se eliminó la regla invertida de D1. Resultado: ninguna de las siete hipótesis se confirma (Tabla 8).</p>
+<p><strong>Lección:</strong> con varias hipótesis sobre los mismos datos hay que corregir por comparaciones múltiples antes de declarar un hallazgo, y revisar la lógica con la que el código decide «sí» o «no».</p>
 </div>
 <div class="hallazgo">
-<h4>Hallazgo 9. Pie de figura que contradecía la figura (módulo 3)</h4>
-<p>La primera versión del título del mapa t-SNE afirmaba que «lo que agrupa el mapa es el contenido (tipo y estado), no el comportamiento». <strong>Evidencia:</strong> al colorear el mismo mapa por número de interacciones de entrenamiento (panel derecho), la separación principal es entre destinos sin interacciones (vector de identificador sin entrenar) y el resto; el tipo ordena solo dentro de cada grupo. <strong>Corrección:</strong> se reescribió el título. <strong>Lección:</strong> contrastar cada afirmación de una figura con la propia figura antes de publicarla.</p>
+<h4>Hallazgo 9. Título de figura que contradecía la propia figura (módulo 3)</h4>
+<p><strong>Quién cometió el error:</strong> la IA (Claude, de Anthropic), al generar las figuras de la etapa 3 del módulo 3.</p>
+<p><strong>Prompt:</strong> después de que la IA propuso la etapa 3 (preguntas de negocio, figuras, entre ellas «t-SNE de embeddings», y la integración con la app), le escribimos:</p>
+<blockquote>«Si, sigamos con la etapa 3 por favor»</blockquote>
+<p><strong>Respuesta de la IA (título literal que escribió para la Figura 18, <code>fig_m3_05_tsne_vectores_destino.png</code>):</strong></p>
+<blockquote>«Vectores de destino de la torre de destino (1.000 filas del catálogo, 5 nombres distintos): lo que agrupa el mapa es el contenido (tipo y estado), no el comportamiento»</blockquote>
+<p><strong>Por qué es un error:</strong> la IA escribió la conclusión antes de ver el resultado. La figura tiene dos paneles: el izquierdo colorea el mapa por tipo de destino y el derecho por número de interacciones de entrenamiento. En el panel derecho se ve que la separación principal es entre los destinos que no tuvieron interacciones en entrenamiento (su vector de identificador nunca se actualizó) y el resto. El tipo solo ordena los puntos dentro de cada grupo. El título afirmaba lo contrario de lo que mostraba la figura.</p>
+<p><strong>Evidencia:</strong> la propia figura, al compararla con el título.</p>
+<p><strong>Corrección:</strong> el título quedó así: «el mapa separa los destinos sin interacciones de entrenamiento (vector de ID sin entrenar) de los demás, y dentro de cada grupo se ordena por tipo».</p>
+<p><strong>Lección:</strong> el texto de una figura se escribe después de mirarla, y cada afirmación se contrasta con lo que la figura muestra antes de publicarla.</p>
 </div>
 </section>
 
