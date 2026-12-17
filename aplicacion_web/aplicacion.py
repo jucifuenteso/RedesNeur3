@@ -33,6 +33,7 @@ from utilidades_comunes.rutas_proyecto import DIRECTORIO_CONFIGURACIONES, DIRECT
 ENLACES = {
     "Reporte técnico (blog)": "https://jucifuenteso.github.io/RedesNeur3/",
     "Repositorio Git": "https://github.com/jucifuenteso/RedesNeur3",
+    "Video promocional": "https://drive.google.com/file/d/1M29UjGdU1aRScuB8hLMHa1wRWMdAYL3f/view?usp=sharing",
 }
 NOMBRES_MODELOS_DEMANDA = {"red_secuencial_recurrente": "Red recurrente (LSTM/GRU)", "red_perceptron_multicapa": "Perceptrón multicapa",
                            "regresion_poisson_rezagos_calendario": "Regresión de Poisson (referencia)"}
